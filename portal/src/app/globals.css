@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+html {
+  color-scheme: light;
+}
+
+/* The film's gold contour lines, still (public/contours.svg): the portal is a work tool, so
+   nothing moves behind the figures. */
+body {
+  background: var(--color-canvas) url("/contours.svg") center / cover fixed no-repeat;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-seal);
+  outline-offset: 2px;
+}
+
+/* Long ids, hashes and addresses: monospace, and they may break anywhere. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}

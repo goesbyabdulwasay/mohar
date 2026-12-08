@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * MOHAR Bank and MOHAR Wallet: one kit, from the design canvas (App screens board) and the launch
+ * film. Cream ground, cocoa type, Poppins only, the orange seal, and real gold drawn in 3D
+ * (components/Gold3D.tsx). A partner changes only its primary colour, the text on it and the
+ * hero tint (src/lib/partner.ts, set on <html> by the layout); everything else is shared.
+ */
+@theme {
+  --color-page: #f7f3ee;
+  --color-surface: #fbf8f4;
+  --color-card: #efe8dd;
+  --color-chip: #eae2d6;
+  --color-ink: #2a1a10;
+  --color-ink-soft: #6b5236;
+  --color-ink-faint: #9a8569;
+  --color-label: #7a5a2e;
+  --color-gold: #b8894a;
+  --color-line: #e6dccd;
+  --color-seal: #ff6a13;
+  --color-night: #1a120c;
+  --color-night-raised: #261c15;
+  --color-night-line: #3a2e25;
+  --color-night-soft: #cbb89c;
+  --color-night-gold: #d2a35e;
+  --color-cream: #f7f3ee;
+  --color-ok: #1d7a4c;
+  --color-ok-pale: #e3f1e8;
+  --color-danger: #a8261d;
+  --color-danger-pale: #f7e0d8;
+  --color-sand: #efe4d1;
+  --color-apricot: #f6dcc7;
+  --color-sage: #e1ead9;
+  --color-sky: #dce7f0;
+  --color-stone: #e8e3d9;
+  --color-hook: #fbf1d6;
+  --color-gold-text: #2a1a10;
+
+  /* The partner's three colours; the layout overrides them per partner. */
+  --color-primary: #ff6a13;
+  --color-on-primary: #2a1a10;
+  --color-hero: #efe8dd;
+
+  --font-display: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mark: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-seal);
+  outline-offset: 2px;
+}
+
+/* The balance card: calm cream, the 3D coin above it carries the gold. Same at every partner. */
+.gold-card {
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+/* A thin inner border that does not change the box size (the kit draws every outline this way). */
+.ring-line {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.ring-line-strong {
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .settle-in {
+    animation: settle 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+  }
+}

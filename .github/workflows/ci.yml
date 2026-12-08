@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: Contracts (Foundry)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Format
+        run: forge fmt --check
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Test
+        run: forge test -vvv
+
+      - name: API ABIs match the contracts
+        run: |
+          node ../api/scripts/extract-abis.mjs
+          git diff --exit-code -- ../api/src/chain/abis.ts || {
+            echo "::error::api/src/chain/abis.ts is stale. Run 'pnpm contracts:build && pnpm --filter @mohar/api abi' and commit."
+            exit 1
+          }
+
+  typescript:
+    name: API, SDK, demo bank
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Fails on a known high or critical flaw in anything the apps ship. A new advisory can
+      # turn this red on an unrelated change: fix it with `pnpm up` (or an override in
+      # pnpm-workspace.yaml) in its own pull request.
+      - name: Audit dependencies
+        run: pnpm audit --prod --audit-level high
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Lint API spec
+        run: pnpm spec:lint
+
+      - name: SDK types match docs/openapi.yaml
+        run: |
+          pnpm --filter @mohar/sdk generate
+          git diff --exit-code -- sdk/src/generated || {
+            echo "::error::sdk/src/generated is stale. Run 'pnpm --filter @mohar/sdk generate' and commit."
+            exit 1
+          }
+
+      - name: Build SDK (demo bank depends on it)
+        run: pnpm --filter @mohar/sdk build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  e2e:
+    name: End to end (Anvil + API + SDK + portal in a browser)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build SDK
+        run: pnpm --filter @mohar/sdk build
+
+      - name: Build the portal (the browser test runs it with next start)
+        run: pnpm --filter @mohar/portal build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Install Chromium for the portal browser test
+        run: pnpm --filter @mohar/api exec playwright install --with-deps chromium
+
+      - name: Buy, sell, transfer, reserve, slippage rejection, and the portal in a browser
+        run: pnpm test:e2e

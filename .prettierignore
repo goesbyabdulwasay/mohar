@@ -1,0 +1,14 @@
+pnpm-lock.yaml
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/deployments/
+**/dist/
+**/.next/
+**/.next-wallet/
+demo-bank/.data/
+# Written by `next dev`; reformatting it just causes churn.
+demo-bank/AGENTS.md
+demo-bank/next-env.d.ts
+api/src/chain/abis.ts

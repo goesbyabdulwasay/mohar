@@ -1,0 +1,34 @@
+packages:
+  - api
+  - sdk
+  - demo-bank
+  - portal
+  - uat
+
+# Native build scripts pnpm is allowed to skip (Next.js image optimisation / eslint resolver).
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
+
+# esbuild (used by tsx and vitest) needs its postinstall to fetch the right binary.
+onlyBuiltDependencies:
+  - esbuild
+
+# Security overrides for dependencies of dependencies (pnpm audit).
+# uuid below 11.1.1 has a known flaw; @metamask/utils (via @openzeppelin/merkle-tree) asks for 9.
+# zod (via eslint-config-next) had an advisory published in November 2026; it is a development
+# tool, never shipped, and the override moves it to the fixed release. vite, which vitest uses,
+# is pinned to a fixed release directly in api/ and sdk/ (a peer dependency is not overridden).
+# ws (via viem, in the API) had a memory-exhaustion advisory published in December 2026
+# (GHSA-37g9-w4hg-h9qr); the API never opens a WebSocket, and the override moves it to the fix.
+overrides:
+  "uuid@<11.1.1": ^11.1.1
+  "zod@<4.6.6": ^4.6.7
+  "ws@>=8.0.0 <8.23.0": ^8.23.0
+
+# picomatch (via eslint-config-next's file globbing) has a ReDoS advisory with no fixed release
+# yet. It only ever matches this repository's own file paths while linting, never user input,
+# and it is not in anything that runs. Remove this once a fixed version is out.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-fc5q-39xc-vjpf

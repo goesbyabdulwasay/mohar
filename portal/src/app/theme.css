@@ -1,0 +1,49 @@
+/*
+ * The portal's design tokens: the ONE file to change when the design system changes. Pages and
+ * components use only these names (through Tailwind classes such as bg-surface, text-ink-soft,
+ * border-line), never raw colours, so swapping this file restyles everything.
+ *
+ * It follows the mohar kit shared with MOHAR Bank and MOHAR Wallet (design canvas, App screens
+ * board, and the launch film): a light #f7f5f4 canvas with slow gold contour lines, cocoa for
+ * structure and text, the orange seal only for the mark and focus, gold for the second data
+ * series, quiet green, amber and red for status. The token
+ * names "navy" and "navy-deep" are kept from the first portal mock-up so no page had to change;
+ * in this kit they are ink.
+ */
+@theme {
+  /* Text */
+  --color-ink: #2a1a10;
+  --color-ink-soft: #6b5236;
+  --color-ink-faint: #9a8569;
+
+  /* Surfaces */
+  --color-canvas: #f7f5f4;
+  --color-surface: #ffffff;
+  --color-sunken: #efe8dd;
+  --color-line: #ebe3d8;
+
+  /* Brand: ink for structure and primary actions, gold for data, seal orange for the mark */
+  --color-navy: #2a1a10;
+  --color-navy-deep: #3a2c22;
+  --color-gold: #b8894a;
+  --color-gold-pale: #efe8dd;
+  --color-seal: #ff6a13;
+
+  /* Status */
+  --color-ok: #1d7a4c;
+  --color-ok-pale: #e3f1e8;
+  --color-warn: #9a6a07;
+  --color-warn-pale: #fbf1d6;
+  --color-bad: #a8261d;
+  --color-bad-pale: #f7e0d8;
+
+  /* Type: Poppins only, as in the apps and the brand kit (800 for figures and the wordmark) */
+  --font-display: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mark: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius-card: 22px;
+  --radius-control: 12px;
+}
