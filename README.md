@@ -5,7 +5,7 @@
 | Project     | Final Year Project FT-SP26-003, BS FinTech                                                              |
 | Institution | FAST School of Management, FAST-NUCES Islamabad                                                         |
 | Supervisor  | Sir Adil A. Kazi                                                                                        |
-| Team        | Abdul Wasay (product manager; Shariah and compliance lead) · Ali Riaz (technical lead)                  |
+| Team        | Abdul Wasay (product manager) · Ali Riaz                 |
 | Status      | FYP-2 prototype, December 2026. Deployed and verified on Polygon Amoy (testnet). No real money or gold. |
 
 ## Contents
